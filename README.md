@@ -116,3 +116,9 @@ Building practical AI systems from South Africa for an AI-powered future. ðŸ‡¿ðŸ
 ---
 
 This project is actively being developed and documented as part of QJ Motsamai's exploration of Generative AI Engineering and Creative AI Architecture.
+
+---
+
+## Architecture
+
+![QJ Research Agent Architecture](architecture/qj-research-agent-architecture.png)

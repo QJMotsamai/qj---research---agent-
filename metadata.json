@@ -1,0 +1,6 @@
+{
+  "name": "QJ Research Agent",
+  "description": "Source-aware Generative AI research application delivering structured intelligence briefs, verified web-grounded sources, executive summaries, strategic findings, and actionable recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

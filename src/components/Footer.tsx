@@ -1,25 +1,34 @@
 import React from "react";
-import { Github, Linkedin, ExternalLink } from "lucide-react";
+import { Github, Linkedin, ExternalLink, Heart } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="w-full border-t border-[#2A2A30] bg-[#0A0A0F] py-4 sm:py-5 px-3 sm:px-6 lg:px-8 mt-auto">
-      <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left">
-        {/* Creator Attribution */}
-        <div className="text-[10px] sm:text-[11px] text-[#636370] leading-relaxed">
-          Built by{" "}
-          <span className="text-[#8A8A99] font-medium">QJ Motsamai</span> —
-          Generative AI Engineer &amp; Creative AI Architect · South Africa 🇿🇦
+    <footer className="relative w-full no-print mt-auto border-t border-white/5">
+      <div
+        className="absolute inset-0"
+        style={{
+          background: "rgba(6, 6, 14, 0.6)",
+          backdropFilter: "blur(12px)",
+          WebkitBackdropFilter: "blur(12px)",
+        }}
+      />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+        <div className="text-[11px] text-[#6b6d85] leading-relaxed flex items-center gap-1.5 flex-wrap justify-center">
+          <span>Built with</span>
+          <Heart className="h-3 w-3 text-rose-400 fill-rose-400/30" />
+          <span>by</span>
+          <span className="text-[#a5a7c0] font-semibold">QJ Motsamai</span>
+          <span className="hidden sm:inline">·</span>
+          <span className="text-[#555770]">Generative AI Engineer · South Africa 🇿🇦</span>
         </div>
 
-        {/* Social and Profile Links */}
-        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 sm:gap-6">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-3">
           <a
             id="footer-github-link"
             href="https://github.com/QJMotsamai"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-1 text-[10px] text-[#636370] hover:text-[#4F46E5] uppercase tracking-widest font-bold transition-colors py-1 min-h-[32px]"
+            className="btn-3d btn-ghost flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold tracking-wider uppercase min-h-[34px]"
           >
             <Github className="h-3.5 w-3.5" />
             <span>GitHub</span>
@@ -30,7 +39,7 @@ export const Footer: React.FC = () => {
             href="https://www.linkedin.com/in/qj-motsamai-955596421"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-1 text-[10px] text-[#636370] hover:text-[#4F46E5] uppercase tracking-widest font-bold transition-colors py-1 min-h-[32px]"
+            className="btn-3d btn-ghost flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold tracking-wider uppercase min-h-[34px]"
           >
             <Linkedin className="h-3.5 w-3.5" />
             <span>LinkedIn</span>
@@ -41,9 +50,9 @@ export const Footer: React.FC = () => {
             href="https://huggingface.co/QJMotsamai"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center space-x-1 text-[10px] text-[#636370] hover:text-[#4F46E5] uppercase tracking-widest font-bold transition-colors py-1 min-h-[32px]"
+            className="btn-3d btn-ghost flex items-center space-x-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold tracking-wider uppercase min-h-[34px]"
           >
-            <span className="text-xs leading-none" role="img" aria-label="Hugging Face">🤗</span>
+            <span className="text-sm leading-none" role="img" aria-label="Hugging Face">🤗</span>
             <span>Hugging Face</span>
             <ExternalLink className="h-2.5 w-2.5 opacity-60" />
           </a>
@@ -52,4 +61,3 @@ export const Footer: React.FC = () => {
     </footer>
   );
 };
-

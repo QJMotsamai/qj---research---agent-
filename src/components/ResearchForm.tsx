@@ -1,5 +1,17 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Search, Sparkles, SlidersHorizontal, Globe, BookOpen, Layers, ShieldCheck, ChevronDown, ChevronUp, AlertCircle } from "lucide-react";
+import {
+  Search,
+  Sparkles,
+  SlidersHorizontal,
+  Globe,
+  BookOpen,
+  Layers,
+  ShieldCheck,
+  ChevronDown,
+  ChevronUp,
+  AlertCircle,
+  Zap,
+} from "lucide-react";
 import { SampleQueries } from "./SampleQueries";
 import { ResearchRequestOptions } from "../types";
 
@@ -24,9 +36,7 @@ export const ResearchForm: React.FC<ResearchFormProps> = ({
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    if (initialTopic) {
-      setTopic(initialTopic);
-    }
+    if (initialTopic) setTopic(initialTopic);
   }, [initialTopic]);
 
   const handleSubmit = (e?: React.FormEvent) => {
@@ -52,48 +62,81 @@ export const ResearchForm: React.FC<ResearchFormProps> = ({
     }
   };
 
-  const handleSelectSample = (sampleTopic: string, sampleMode: "comprehensive" | "executive" | "technical") => {
+  const handleSelectSample = (
+    sampleTopic: string,
+    sampleMode: "comprehensive" | "executive" | "technical"
+  ) => {
     setTopic(sampleTopic);
     setMode(sampleMode);
     setValidationError(null);
-    if (textareaRef.current) {
-      textareaRef.current.focus();
-    }
+    textareaRef.current?.focus();
   };
 
+  const modes = [
+    {
+      id: "comprehensive" as const,
+      label: "Comprehensive",
+      desc: "Holistic multi-tier analysis",
+      icon: Layers,
+      num: "01",
+    },
+    {
+      id: "executive" as const,
+      label: "Executive Strategy",
+      desc: "Strategic ROI & action drivers",
+      icon: BookOpen,
+      num: "02",
+    },
+    {
+      id: "technical" as const,
+      label: "Technical Deep-Dive",
+      desc: "Architectures & trade-offs",
+      icon: ShieldCheck,
+      num: "03",
+    },
+  ];
+
   return (
-    <div className="w-full max-w-4xl mx-auto">
-      {/* Intro Header */}
-      <div className="text-left mb-4 sm:mb-6 border-b border-[#2A2A30] pb-4 sm:pb-6">
-        <div className="flex items-center space-x-2 text-[9px] sm:text-[10px] font-mono uppercase tracking-widest text-[#6366F1] mb-1.5 sm:mb-2">
-          <Sparkles className="h-3 w-3 text-[#6366F1] shrink-0" />
-          <span className="truncate">Autonomous AI Research &amp; Intelligence</span>
+    <div className="w-full max-w-4xl mx-auto animate-fade-in-up">
+      {/* Hero */}
+      <div className="text-center mb-8 sm:mb-10">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.2em] text-[#a5a7c0] mb-5">
+          <Sparkles className="h-3 w-3 text-indigo-400" />
+          <span>Autonomous AI Research &amp; Intelligence</span>
+          <span className="flex h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
         </div>
-        <h2 className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white uppercase">
-          Synthesize Intelligence <span className="text-[#4F46E5]">Vector</span>
+
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.1]">
+          Synthesize{" "}
+          <span className="text-gradient">Intelligence</span>
+          <br className="hidden sm:block" /> in Seconds
         </h2>
-        <p className="mt-2 text-xs sm:text-sm text-[#8A8A99] max-w-2xl leading-relaxed">
-          Formulate your research hypothesis, technical challenge, or market inquiry. The engine will decompose the problem, synthesize multi-domain evidence, and output a structured strategic brief.
+
+        <p className="mt-4 text-sm sm:text-base text-[#8b8da3] max-w-2xl mx-auto leading-relaxed">
+          Enter any research question, hypothesis, or market inquiry. The agent
+          decomposes the problem, synthesizes multi-domain evidence, and produces
+          a structured strategic brief — complete with findings, risks, and recommendations.
         </p>
       </div>
 
-      {/* Main Input Form Card */}
-      <div className="border border-[#2A2A30] bg-[#111116] p-4 sm:p-6 md:p-8 space-y-5 sm:space-y-6">
-        <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
-          {/* Primary Textarea */}
-          <div className="space-y-2">
+      {/* Main card */}
+      <div className="glass-card p-5 sm:p-7 md:p-9">
+        <form onSubmit={handleSubmit} className="space-y-6">
+          {/* Textarea */}
+          <div className="space-y-2.5">
             <div className="flex justify-between items-center">
               <label
                 htmlFor="research-topic-input"
-                className="text-[10px] font-bold text-[#636370] uppercase tracking-widest"
+                className="text-[10px] font-bold text-[#6b6d85] uppercase tracking-[0.2em]"
               >
-                Input Vector
+                Research Inquiry
               </label>
-              <span className="text-[10px] font-mono text-[#4A4A55]">
-                CHARS: {topic.length}
+              <span className="text-[10px] font-mono text-[#4a4c63]">
+                {topic.length} chars
               </span>
             </div>
-            <div className="relative">
+            <div className="relative group">
+              <div className="absolute -inset-px rounded-xl bg-gradient-to-r from-indigo-500/30 via-violet-500/20 to-cyan-500/30 opacity-0 group-focus-within:opacity-100 blur-sm transition-opacity" />
               <textarea
                 id="research-topic-input"
                 ref={textareaRef}
@@ -105,94 +148,83 @@ export const ResearchForm: React.FC<ResearchFormProps> = ({
                 onKeyDown={handleKeyDown}
                 disabled={isLoading}
                 rows={4}
-                placeholder="Enter your research inquiry here... e.g. Comparative analysis of carbon capture technologies: direct air capture vs point-source mineralization viability by 2030."
-                className={`w-full bg-[#1A1A22] border rounded-none p-3.5 sm:p-4 text-base sm:text-sm text-[#D1D1D1] placeholder:text-[#4A4A55] focus:outline-none transition-colors resize-y min-h-[110px] sm:min-h-[120px] ${
-                  validationError
-                    ? "border-rose-500 focus:border-rose-400"
-                    : "border-[#2A2A30] focus:border-[#4F46E5]"
+                placeholder="e.g. Comparative analysis of carbon capture technologies: direct air capture vs point-source mineralization viability by 2030..."
+                className={`relative w-full input-field p-4 text-sm sm:text-base text-[#d8daf0] resize-y min-h-[120px] sm:min-h-[130px] ${
+                  validationError ? "!border-rose-500/60 !shadow-[0_0_0_3px_rgba(244,63,94,0.1)]" : ""
                 }`}
               />
             </div>
             {validationError && (
-              <div className="flex items-center space-x-1.5 text-rose-400 text-xs mt-1 font-mono">
+              <div className="flex items-center gap-1.5 text-rose-400 text-xs mt-1 font-medium">
                 <AlertCircle className="h-3.5 w-3.5 shrink-0" />
                 <span>{validationError}</span>
               </div>
             )}
-            <div className="text-[10px] font-mono text-[#4A4A55] hidden sm:block">
-              KEYBOARD SHORTCUT: <span className="text-[#8A8A99]">⌘+Enter</span> / <span className="text-[#8A8A99]">Ctrl+Enter</span> TO EXECUTE
+            <div className="text-[10px] font-mono text-[#4a4c63] hidden sm:block">
+              <span className="text-[#6b6d85]">⌘/Ctrl + Enter</span> to execute
             </div>
           </div>
 
-          {/* Research Mode Selection */}
-          <div className="space-y-2">
-            <label className="text-[10px] font-bold text-[#636370] uppercase tracking-widest block">
-              Synthesis Archetype
+          {/* Mode selector */}
+          <div className="space-y-2.5">
+            <label className="text-[10px] font-bold text-[#6b6d85] uppercase tracking-[0.2em] block">
+              Synthesis Mode
             </label>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-              <button
-                type="button"
-                id="mode-comprehensive-btn"
-                onClick={() => setMode("comprehensive")}
-                className={`p-3.5 sm:p-4 text-left border transition-all cursor-pointer min-h-[44px] active:scale-[0.99] ${
-                  mode === "comprehensive"
-                    ? "bg-[#1A1A22] border-[#4F46E5] text-white shadow-sm ring-1 ring-[#4F46E5]"
-                    : "bg-[#14141A] border-[#2A2A30] text-[#8A8A99] hover:border-[#3A3A45] hover:text-[#D1D1D1]"
-                }`}
-              >
-                <div className="flex items-center space-x-2 mb-1">
-                  <Layers className={`h-3.5 w-3.5 ${mode === "comprehensive" ? "text-[#6366F1]" : "text-[#636370]"}`} />
-                  <span className="text-[9px] uppercase tracking-wider font-mono text-[#636370]">01 // Mode</span>
-                </div>
-                <div className="text-xs font-bold uppercase tracking-wider">Comprehensive</div>
-                <div className="text-[10px] text-[#636370] mt-0.5 sm:mt-1">Holistic multi-tier analysis</div>
-              </button>
-
-              <button
-                type="button"
-                id="mode-executive-btn"
-                onClick={() => setMode("executive")}
-                className={`p-3.5 sm:p-4 text-left border transition-all cursor-pointer min-h-[44px] active:scale-[0.99] ${
-                  mode === "executive"
-                    ? "bg-[#1A1A22] border-[#4F46E5] text-white shadow-sm ring-1 ring-[#4F46E5]"
-                    : "bg-[#14141A] border-[#2A2A30] text-[#8A8A99] hover:border-[#3A3A45] hover:text-[#D1D1D1]"
-                }`}
-              >
-                <div className="flex items-center space-x-2 mb-1">
-                  <BookOpen className={`h-3.5 w-3.5 ${mode === "executive" ? "text-[#6366F1]" : "text-[#636370]"}`} />
-                  <span className="text-[9px] uppercase tracking-wider font-mono text-[#636370]">02 // Mode</span>
-                </div>
-                <div className="text-xs font-bold uppercase tracking-wider">Executive Strategy</div>
-                <div className="text-[10px] text-[#636370] mt-0.5 sm:mt-1">Strategic ROI &amp; action drivers</div>
-              </button>
-
-              <button
-                type="button"
-                id="mode-technical-btn"
-                onClick={() => setMode("technical")}
-                className={`p-3.5 sm:p-4 text-left border transition-all cursor-pointer min-h-[44px] active:scale-[0.99] ${
-                  mode === "technical"
-                    ? "bg-[#1A1A22] border-[#4F46E5] text-white shadow-sm ring-1 ring-[#4F46E5]"
-                    : "bg-[#14141A] border-[#2A2A30] text-[#8A8A99] hover:border-[#3A3A45] hover:text-[#D1D1D1]"
-                }`}
-              >
-                <div className="flex items-center space-x-2 mb-1">
-                  <ShieldCheck className={`h-3.5 w-3.5 ${mode === "technical" ? "text-[#6366F1]" : "text-[#636370]"}`} />
-                  <span className="text-[9px] uppercase tracking-wider font-mono text-[#636370]">03 // Mode</span>
-                </div>
-                <div className="text-xs font-bold uppercase tracking-wider">Technical Deep-Dive</div>
-                <div className="text-[10px] text-[#636370] mt-0.5 sm:mt-1">Architectures &amp; trade-offs</div>
-              </button>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {modes.map((m) => {
+                const active = mode === m.id;
+                const Icon = m.icon;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    id={`mode-${m.id}-btn`}
+                    onClick={() => setMode(m.id)}
+                    className={`tilt-card relative p-4 text-left rounded-xl border transition-all cursor-pointer overflow-hidden ${
+                      active
+                        ? "border-indigo-500/60 bg-gradient-to-br from-indigo-500/15 to-violet-600/5 shadow-[0_0_24px_rgba(99,102,241,0.2)]"
+                        : "border-white/[0.06] bg-white/[0.02] hover:border-white/15 hover:bg-white/[0.04]"
+                    }`}
+                  >
+                    {active && (
+                      <div className="absolute top-0 right-0 w-20 h-20 bg-indigo-500/20 rounded-full blur-2xl -translate-y-8 translate-x-8" />
+                    )}
+                    <div className="relative flex items-center gap-2 mb-2">
+                      <div
+                        className={`flex h-8 w-8 items-center justify-center rounded-lg ${
+                          active
+                            ? "bg-gradient-to-br from-indigo-500 to-violet-600 text-white"
+                            : "bg-white/[0.04] text-[#6b6d85]"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                      </div>
+                      <span className="text-[9px] font-mono text-[#555770] tracking-wider">
+                        {m.num} / MODE
+                      </span>
+                    </div>
+                    <div
+                      className={`relative text-xs sm:text-sm font-bold tracking-wide ${
+                        active ? "text-white" : "text-[#a5a7c0]"
+                      }`}
+                    >
+                      {m.label}
+                    </div>
+                    <div className="relative text-[11px] text-[#6b6d85] mt-1">
+                      {m.desc}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
-          {/* Web Grounding Toggle & Advanced Options Accordion */}
-          <div className="pt-3 sm:pt-4 border-t border-[#2A2A30]">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-              {/* Web Grounding Toggle */}
-              <label 
+          {/* Toggles */}
+          <div className="pt-5 border-t border-white/[0.06]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <label
                 htmlFor="web-grounding-toggle"
-                className="flex items-center space-x-3 cursor-pointer select-none py-1"
+                className="flex items-center gap-3 cursor-pointer select-none group"
               >
                 <div className="relative inline-flex items-center">
                   <input
@@ -203,38 +235,42 @@ export const ResearchForm: React.FC<ResearchFormProps> = ({
                     disabled={isLoading}
                     className="sr-only peer"
                   />
-                  <div className="w-9 h-5 bg-[#1A1A22] border border-[#2A2A30] peer-focus:outline-none peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-[#8A8A99] after:h-3.5 after:w-3.5 after:transition-all peer-checked:bg-[#4F46E5] peer-checked:border-[#6366F1] peer-checked:after:bg-white"></div>
+                  <div
+                    className="w-11 h-6 rounded-full bg-white/[0.06] border border-white/[0.08] transition-all peer-checked:bg-gradient-to-r peer-checked:from-indigo-500 peer-checked:to-violet-600 peer-checked:border-indigo-400/50 relative"
+                  >
+                    <div
+                      className="absolute top-[3px] left-[3px] h-[18px] w-[18px] rounded-full bg-white/95 shadow-md transition-transform duration-200 peer-checked:translate-x-5"
+                    />
+                  </div>
                 </div>
-                <div className="flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#D1D1D1]">
-                  <Globe className="h-3.5 w-3.5 text-[#6366F1] shrink-0" />
+                <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-[#c7c9dd] group-hover:text-white transition-colors">
+                  <Globe className="h-4 w-4 text-cyan-400" />
                   <span>Live Web Grounding</span>
-                  <span className="text-[10px] text-[#636370] font-mono hidden xs:inline">
+                  <span className="text-[10px] text-[#555770] font-mono hidden xs:inline">
                     (Google Search)
                   </span>
                 </div>
               </label>
 
-              {/* Advanced Focus Context Trigger */}
               <button
                 type="button"
                 id="toggle-advanced-btn"
                 onClick={() => setShowAdvanced(!showAdvanced)}
-                className="flex items-center space-x-1.5 text-[10px] uppercase font-bold tracking-widest text-[#8A8A99] hover:text-white transition-colors self-start sm:self-auto cursor-pointer min-h-[36px] py-1"
+                className="flex items-center gap-1.5 text-[10px] uppercase font-bold tracking-[0.18em] text-[#6b6d85] hover:text-white transition-colors cursor-pointer self-start sm:self-auto"
               >
-                <SlidersHorizontal className="h-3 w-3 text-[#6366F1] shrink-0" />
-                <span>{showAdvanced ? "Hide Constraints" : "Add Constraints / Context"}</span>
+                <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-400" />
+                <span>{showAdvanced ? "Hide Constraints" : "Add Context"}</span>
                 {showAdvanced ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
               </button>
             </div>
 
-            {/* Expandable Focus Context Input */}
             {showAdvanced && (
-              <div className="mt-3 sm:mt-4 p-3.5 sm:p-4 bg-[#1A1A22] border border-[#2A2A30]">
+              <div className="mt-4 p-4 rounded-xl bg-white/[0.02] border border-white/[0.06] animate-fade-in-up">
                 <label
                   htmlFor="focus-context-input"
-                  className="block text-[10px] font-bold text-[#636370] uppercase tracking-widest mb-1.5"
+                  className="block text-[10px] font-bold text-[#6b6d85] uppercase tracking-[0.2em] mb-2"
                 >
-                  Specific Context, Target Geography, or Constraints (Optional)
+                  Specific Context, Geography, or Constraints (Optional)
                 </label>
                 <input
                   id="focus-context-input"
@@ -243,46 +279,44 @@ export const ResearchForm: React.FC<ResearchFormProps> = ({
                   onChange={(e) => setFocusContext(e.target.value)}
                   disabled={isLoading}
                   placeholder="e.g. Focus on emerging African tech hubs, 2024-2026 horizon, latency limits"
-                  className="w-full bg-[#111116] border border-[#2A2A30] px-3 py-2.5 text-base sm:text-xs text-[#D1D1D1] placeholder:text-[#4A4A55] focus:border-[#4F46E5] focus:outline-none"
+                  className="w-full input-field px-3.5 py-2.5 text-sm"
                 />
               </div>
             )}
           </div>
 
-          {/* Action Button */}
-          <div className="pt-2">
-            <button
-              type="submit"
-              id="start-research-submit-btn"
-              disabled={isLoading}
-              className="w-full min-h-[48px] py-3.5 sm:py-4 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-bold uppercase tracking-[0.15em] sm:tracking-[0.2em] transition-colors border border-[#6366F1] flex items-center justify-center space-x-2 cursor-pointer disabled:opacity-50 active:scale-[0.99]"
-            >
-              {isLoading ? (
-                <>
-                  <div className="h-3.5 w-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Synthesizing Intelligence Brief...</span>
-                </>
-              ) : (
-                <>
-                  <Search className="h-3.5 w-3.5 text-indigo-200 shrink-0" />
-                  <span>Start Research Mission</span>
-                </>
-              )}
-            </button>
-          </div>
+          {/* Submit */}
+          <button
+            type="submit"
+            id="start-research-submit-btn"
+            disabled={isLoading}
+            className="btn-3d btn-primary w-full py-4 rounded-xl text-xs sm:text-sm font-bold uppercase tracking-[0.2em] flex items-center justify-center gap-2.5"
+          >
+            {isLoading ? (
+              <>
+                <div className="h-4 w-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                <span>Synthesizing Intelligence Brief…</span>
+              </>
+            ) : (
+              <>
+                <Search className="h-4 w-4" />
+                <span>Start Research Mission</span>
+                <Zap className="h-3.5 w-3.5 text-cyan-300" />
+              </>
+            )}
+          </button>
         </form>
 
-        {/* Geometric Balance Quote Callout */}
-        <div className="p-3.5 sm:p-4 border-l-2 border-[#4F46E5] bg-[#1A1A22]">
-          <p className="text-[10px] sm:text-[11px] text-[#8A8A99] leading-relaxed italic">
-            "Leveraging Gemini architecture with domain decomposition to synthesize complex datasets into actionable strategic intelligence."
+        {/* Quote */}
+        <div className="mt-6 p-4 rounded-xl bg-gradient-to-r from-indigo-500/[0.08] to-transparent border-l-2 border-indigo-500/60">
+          <p className="text-[11px] sm:text-xs text-[#8b8da3] leading-relaxed italic">
+            “Leveraging Gemini with domain decomposition to synthesize complex
+            datasets into actionable strategic intelligence.”
           </p>
         </div>
       </div>
 
-      {/* Preset Inquiries for immediate test */}
       <SampleQueries onSelectQuery={handleSelectSample} />
     </div>
   );
 };
-

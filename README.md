@@ -1,6 +1,19 @@
-QJ Research Agent
+![QJ Research Agent](assets/qj-logo-social.png)
 
-«AI-powered research and intelligence assistant built with Generative AI.»
+# QJ Research Agent
+
+<p align="center">
+  <strong>«AI-powered research and intelligence assistant built with Generative AI.»</strong>
+</p>
+
+<p align="center">
+  <img alt="React" src="https://img.shields.io/badge/React-19-6366f1?style=flat-square&logo=react&logoColor=white" />
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.8-3178c6?style=flat-square&logo=typescript&logoColor=white" />
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-6-646cff?style=flat-square&logo=vite&logoColor=white" />
+  <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind_CSS-4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white" />
+  <img alt="Gemini" src="https://img.shields.io/badge/Google_Gemini-8e75ff?style=flat-square&logo=googlegemini&logoColor=white" />
+  <img alt="Status" src="https://img.shields.io/badge/status-prototype-22c55e?style=flat-square" />
+</p>
 
 QJ Research Agent is an experimental Generative AI application designed to help users investigate questions, synthesize information and produce structured research briefs with supporting sources.
 

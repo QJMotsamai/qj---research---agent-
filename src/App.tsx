@@ -5,8 +5,9 @@ import { ResearchForm } from "./components/ResearchForm";
 import { ResearchProgress } from "./components/ResearchProgress";
 import { ReportViewer } from "./components/ReportViewer";
 import { HistoryDrawer } from "./components/HistoryDrawer";
+import { AnimatedBackground } from "./components/AnimatedBackground";
 import { ResearchReport, ResearchRequestOptions } from "./types";
-import { AlertTriangle, RotateCcw, Sparkles } from "lucide-react";
+import { AlertTriangle, RotateCcw } from "lucide-react";
 
 const STORAGE_KEY = "qj_research_agent_history_v1";
 
@@ -18,19 +19,15 @@ export default function App() {
   const [history, setHistory] = useState<ResearchReport[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState<boolean>(false);
 
-  // Load history from local storage on mount
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        setHistory(JSON.parse(saved));
-      }
+      if (saved) setHistory(JSON.parse(saved));
     } catch (e) {
       console.error("Failed to load research history", e);
     }
   }, []);
 
-  // Save history helper
   const saveToHistory = (newReport: ResearchReport) => {
     setHistory((prev) => {
       const updated = [newReport, ...prev.filter((r) => r.id !== newReport.id)].slice(0, 50);
@@ -62,12 +59,9 @@ export default function App() {
       }
       return updated;
     });
-    if (currentReport?.id === id) {
-      setCurrentReport(null);
-    }
+    if (currentReport?.id === id) setCurrentReport(null);
   };
 
-  // Submit handler to call backend API
   const handleStartResearch = async (options: ResearchRequestOptions) => {
     setIsLoading(true);
     setActiveRequest(options);
@@ -76,12 +70,9 @@ export default function App() {
     try {
       const response = await fetch("/api/research", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(options),
       });
-
       const data = await response.json();
 
       if (!response.ok || !data.success) {
@@ -113,83 +104,80 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0F0F12] text-[#E0E0E6] font-sans selection:bg-[#4F46E5] selection:text-white">
-      {/* Navigation Header */}
-      <Navbar
-        onNewResearch={handleNewResearch}
-        onOpenHistory={() => setIsHistoryOpen(true)}
-        historyCount={history.length}
-        isGenerating={isLoading}
-      />
+    <div className="relative min-h-screen flex flex-col text-[#eef0ff] font-sans">
+      <AnimatedBackground />
 
-      {/* Main Content Area */}
-      <main className="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-8 md:py-12 flex flex-col justify-center">
-        {/* Error Notification Card */}
-        {error && (
-          <div className="max-w-3xl mx-auto mb-6 sm:mb-8 w-full p-4 sm:p-5 bg-[#1A1A22] border border-rose-800 text-rose-300">
-            <div className="flex items-start space-x-2.5 sm:space-x-3">
-              <AlertTriangle className="h-4 w-4 sm:h-5 sm:w-5 text-rose-400 shrink-0 mt-0.5" />
-              <div className="flex-1 min-w-0">
-                <h4 className="text-xs font-bold uppercase tracking-wider text-white">
-                  Research Synthesis Interrupted
-                </h4>
-                <p className="text-xs text-[#D1D1D1] mt-1 leading-relaxed">{error}</p>
-                <div className="mt-3 flex flex-wrap items-center gap-2 sm:gap-3">
-                  {activeRequest && (
+      <div className="relative z-10 flex flex-col flex-1">
+        <Navbar
+          onNewResearch={handleNewResearch}
+          onOpenHistory={() => setIsHistoryOpen(true)}
+          historyCount={history.length}
+          isGenerating={isLoading}
+        />
+
+        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 md:py-14 flex flex-col justify-center">
+          {error && (
+            <div className="max-w-3xl mx-auto mb-6 sm:mb-8 w-full glass-card p-4 sm:p-5 border-rose-500/30 animate-fade-in-up">
+              <div className="flex items-start space-x-3">
+                <div className="shrink-0 mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500/15 border border-rose-500/30">
+                  <AlertTriangle className="h-4 w-4 text-rose-400" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+                    Research Synthesis Interrupted
+                  </h4>
+                  <p className="text-xs sm:text-sm text-[#b8bad0] mt-1 leading-relaxed">{error}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    {activeRequest && (
+                      <button
+                        onClick={() => handleStartResearch(activeRequest)}
+                        className="btn-3d btn-primary inline-flex items-center space-x-1.5 text-[11px] font-bold uppercase tracking-wider px-4 py-2 rounded-lg"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>Retry Inquiry</span>
+                      </button>
+                    )}
                     <button
-                      onClick={() => handleStartResearch(activeRequest)}
-                      className="inline-flex items-center space-x-1 text-[10px] font-bold uppercase tracking-wider text-white bg-[#4F46E5] hover:bg-[#4338CA] border border-[#6366F1] px-3 py-2 min-h-[36px] transition-colors cursor-pointer active:scale-95"
+                      onClick={() => setError(null)}
+                      className="btn-3d btn-ghost text-[11px] font-bold uppercase tracking-wider px-4 py-2 rounded-lg"
                     >
-                      <RotateCcw className="h-3 w-3" />
-                      <span>Retry Inquiry</span>
+                      Dismiss
                     </button>
-                  )}
-                  <button
-                    onClick={() => setError(null)}
-                    className="text-[10px] font-bold uppercase tracking-wider text-[#8A8A99] hover:text-white transition-colors cursor-pointer py-1.5 px-2 min-h-[36px]"
-                  >
-                    Dismiss
-                  </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* View Routing */}
-        {isLoading && activeRequest ? (
-          <ResearchProgress
-            topic={activeRequest.topic}
-            mode={activeRequest.mode}
-            enableWebGrounding={activeRequest.enableWebGrounding}
-            onCancel={handleNewResearch}
-          />
-        ) : currentReport ? (
-          <ReportViewer
-            report={currentReport}
-            onNewResearch={handleNewResearch}
-          />
-        ) : (
-          <ResearchForm
-            onSubmit={handleStartResearch}
-            isLoading={isLoading}
-            initialTopic={activeRequest?.topic}
-          />
-        )}
-      </main>
+          {isLoading && activeRequest ? (
+            <ResearchProgress
+              topic={activeRequest.topic}
+              mode={activeRequest.mode}
+              enableWebGrounding={activeRequest.enableWebGrounding}
+              onCancel={handleNewResearch}
+            />
+          ) : currentReport ? (
+            <ReportViewer report={currentReport} onNewResearch={handleNewResearch} />
+          ) : (
+            <ResearchForm
+              onSubmit={handleStartResearch}
+              isLoading={isLoading}
+              initialTopic={activeRequest?.topic}
+            />
+          )}
+        </main>
 
-      {/* History Drawer */}
-      <HistoryDrawer
-        isOpen={isHistoryOpen}
-        onClose={() => setIsHistoryOpen(false)}
-        history={history}
-        onSelectReport={handleSelectHistoricalReport}
-        onClearHistory={handleClearHistory}
-        onDeleteReport={handleDeleteReport}
-      />
+        <HistoryDrawer
+          isOpen={isHistoryOpen}
+          onClose={() => setIsHistoryOpen(false)}
+          history={history}
+          onSelectReport={handleSelectHistoricalReport}
+          onClearHistory={handleClearHistory}
+          onDeleteReport={handleDeleteReport}
+        />
 
-      {/* Footer */}
-      <Footer />
+        <Footer />
+      </div>
     </div>
   );
 }
